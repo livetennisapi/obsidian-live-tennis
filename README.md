@@ -84,7 +84,7 @@ Example snapshot output:
 | `h2h` block | `GET /h2h` | BASIC, or any History plan |
 | Player profile | `GET /players`, `GET /players/{id}` | FREE |
 
-Higher tiers (PRO/ULTRA) unlock endpoints this plugin does not use (market prices, model analysis, rally tapes).
+ULTRA has endpoints this plugin does not use, such as market prices, model analysis and rally tapes. PRO is the BASIC data with 10,000 calls a day and 300 a minute.
 
 ## Quotas
 
@@ -95,7 +95,7 @@ Higher tiers (PRO/ULTRA) unlock endpoints this plugin does not use (market price
 | PRO | 300 | 10,000 | $29.99/mo |
 | ULTRA | 600 | 500,000 | $99.99/mo |
 
-Every response carries `X-RateLimit-Limit` / `X-RateLimit-Remaining` / `X-RateLimit-Reset` headers, and 429s carry `Retry-After`. Blocks render on demand and never poll, so a free key goes a long way in normal note-taking; a vault that acts as an always-on dashboard is better served by BASIC. When the daily quota runs out, the block shows the actual reset time from the API's `resets_at`. If the API blocks a key for chronic over-limit traffic (`abuse_throttled`), the plugin says when requests resume and sends nothing until then — re-rendering the note does not retry.
+Every response carries `X-RateLimit-Limit` / `X-RateLimit-Remaining` / `X-RateLimit-Reset` headers, and 429s carry `Retry-After`. Blocks render on demand and never poll, so a free key goes a long way in normal note-taking. When the daily quota runs out, the block shows the actual reset time from the API's `resets_at`. If the API blocks a key for chronic over-limit traffic (`abuse_throttled`), the plugin says when requests resume and sends nothing until then — re-rendering the note does not retry.
 
 ## Authentication
 
